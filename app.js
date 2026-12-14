@@ -82,7 +82,12 @@ form.addEventListener('submit', (event) => {
     if (equipment === 'minimal' && ['front lever', 'one-arm pull-up', 'bar muscle-up', 'back lever', 'human flag'].includes(skill)) {
       blocks[1] = `Equipment adjustment: ${plan.warm}. If you lack a securely mounted bar/rings, skip the goal-specific lever/pull drills and use the listed warm-up only. Do not improvise an anchor.`;
     }
-    note = `Use A/B/C as three exposures across the week with at least one rest or low-load day between hard work for the same joints. With ${minutes} minutes, do the warm-up, A or B work, then one accessory; rotate A/B/C across weeks. If you train another hard push or pull skill, reduce overlapping sets. These templates draw on skill specificity and athlete demonstrations; no study establishes a guaranteed fastest route.`;
+    const timePlan = minutes <= 20
+      ? '20-minute version: spend 4–5 minutes warming up, perform 2–3 priority skill sets, then one brief support drill. Rotate A/B/C over separate workouts.'
+      : minutes <= 35
+        ? '35-minute version: spend 5–8 minutes warming up, complete the day’s main skill block, then one accessory. Rotate A/B/C over separate workouts.'
+        : '50-minute version: warm up 5–8 minutes, complete the main skill block and listed strength support, then optional low-fatigue technique work. Keep full rests.';
+    note = `${timePlan} Space the three exposures across the week, with at least one rest or low-load day between hard work for the same joints. If you train another hard push or pull skill, reduce overlapping sets. These templates draw on skill specificity and athlete demonstrations; no study establishes a guaranteed fastest route.`;
   } else {
     const squat = Number($('#squat').value);
     const experience = $('#jumpLevel').value;
@@ -98,9 +103,9 @@ form.addEventListener('submit', (event) => {
     note = `Squat entry: ${squat}× bodyweight.${vertical ? ` Reported vertical: ${vertical} inches.` : ''} Begin with one or two weekly sessions separated by at least 48 hours. Count sports practices as jump load; a 40-inch jump is never guaranteed.`;
   }
 
-  if (minutes <= 20) blocks = blocks.slice(0, 2);
-  else if (minutes <= 35) blocks = blocks.slice(0, 3);
-  result.innerHTML = `<p class="eyebrow">YOUR SESSION · ${minutes} MIN</p><h2>${title}</h2><ol>${blocks.map((block) => `<li class="mb-2">${block}</li>`).join('')}</ol><p>${note}</p><p class="mb-0 text-secondary">Log the variation and quality. Stop if pain, loss of control, or unusual fatigue appears.</p>`;
+  // Preserve the progression gate and technique notes at every time setting.
+  const resultLabel = track.value === 'skill' ? `YOUR WEEKLY TEMPLATE · ABOUT ${minutes} MIN/SESSION` : `YOUR SESSION · ${minutes} MIN`;
+  result.innerHTML = `<p class="eyebrow">${resultLabel}</p><h2>${title}</h2><ol>${blocks.map((block) => `<li class="mb-2">${block}</li>`).join('')}</ol><p>${note}</p><p class="mb-0 text-secondary">Log the variation and quality. Stop if pain, loss of control, or unusual fatigue appears.</p>`;
 });
 
 function emptyStore() { return { milestones: {}, logs: [] }; }
