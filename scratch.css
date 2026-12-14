@@ -13,6 +13,6 @@
 .tableau-card-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem .6rem .8rem;color:#19352b;font:750 .86rem/1.4 system-ui,sans-serif}
 .live-indicator{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .6rem;border-radius:2rem;background:#edf4ec;color:#365c43;font-size:.72rem}
 .live-indicator i{width:.48rem;height:.48rem;border-radius:50%;background:#5b9651;box-shadow:0 0 0 3px #5b965125}
-.tableau-card .tableau{display:block;height:610px;border-radius:.65rem;background:#f7faf6}
+.tableau-card .tableau{display:block;height:860px;border-radius:.65rem;background:#f7faf6}
 .tableau-card .caption{padding:.1rem .55rem .25rem}
 @media(max-width:760px){.data-intro{grid-template-columns:1fr}.data-note{padding:1rem}.tableau-card{padding:.5rem}.tableau-card .tableau{height:520px}.tableau-card-heading{align-items:flex-start;flex-direction:column;gap:.4rem}}
