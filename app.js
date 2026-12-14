@@ -1,6 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
 const STORAGE_KEY = 'extreme-athlete-lab-progress-v1';
-const form = $('#builder');
+const form = $('#builderForm');
 const track = $('#track');
 const result = $('#result');
 const skillFields = $('#skillFields');
@@ -212,3 +212,8 @@ $('#clearLog').addEventListener('click', () => {
 });
 $('#logDate').value = new Date().toISOString().slice(0, 10);
 renderMilestones();
+if (window.location.hash === '#jump') {
+  track.value = 'jump';
+  track.dispatchEvent(new Event('change'));
+  $('#builder').scrollIntoView({ block: 'start' });
+}
