@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Advanced calisthenics skill progressions, evidence-informed vertical jump training, and athlete progress tracking.">
   <title>Field Guide | Extreme Athlete Laboratory</title>
-  <link rel="stylesheet" href="scratch.css?v=3">
+  <link rel="stylesheet" href="scratch.css?v=4">
 </head>
 <body>
   <header class="scratch-header" id="top">
@@ -181,11 +181,28 @@
       </div>
     </section>
 
-    <section class="section-block">
-      <p class="kicker">06 / WORKOUT PATTERN EXAMPLE</p>
-      <h2>Explore a sample workout dashboard.</h2>
-      <p>This separate Tableau Public dashboard uses example workout data to show patterns such as workout type and duration. It does not read your progress tracker. Try selecting a mark or filter, or open the <a href="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" target="_blank" rel="noopener">dashboard on Tableau Public</a> if the embed does not load.</p>
-      <iframe class="tableau" src="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" title="Interactive Tableau Public sample workout-pattern dashboard" loading="lazy"></iframe>
+    <section class="section-block data-section">
+      <div class="data-intro">
+        <div>
+          <p class="kicker">06 / TRAINING DATA</p>
+          <h2>Look for patterns across sessions.</h2>
+          <p>Training logs become more useful when you can compare what you did with how long it took. Explore this interactive example, then use your own tracker to record the skills and sessions that matter to you.</p>
+        </div>
+        <aside class="data-note" aria-label="About this dashboard">
+          <span class="data-label">TABLEAU PUBLIC · EXAMPLE DATA</span>
+          <p>This sample dashboard is separate from your personal progress tracker. Select a mark or filter to explore workout patterns.</p>
+          <a class="data-link" href="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" target="_blank" rel="noopener">Open the interactive dashboard ↗</a>
+          <a class="data-link" href="app.html#tracker">Track your own sessions →</a>
+        </aside>
+      </div>
+      <div class="tableau-card">
+        <div class="tableau-card-heading">
+          <span>Workout tracker · sample view</span>
+          <span class="live-indicator"><i aria-hidden="true"></i> Interactive</span>
+        </div>
+        <iframe class="tableau" src="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" title="Interactive Tableau Public workout pattern dashboard" loading="lazy" allowfullscreen></iframe>
+        <p class="caption">Use the controls inside the chart to explore the sample. If the embed is unavailable in your browser, <a href="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" target="_blank" rel="noopener">open it on Tableau Public</a>.</p>
+      </div>
     </section>
 
     <section class="section-block sources" id="sources">
