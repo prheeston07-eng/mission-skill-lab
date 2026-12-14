@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Advanced calisthenics skill progressions, evidence-informed vertical jump training, and athlete progress tracking.">
   <title>Field Guide | Extreme Athlete Laboratory</title>
-  <link rel="stylesheet" href="scratch.css?v=2">
+  <link rel="stylesheet" href="scratch.css?v=3">
 </head>
 <body>
   <header class="scratch-header" id="top">
@@ -15,7 +15,7 @@
       <p>Advanced calisthenics progressions and a deliberate vertical-jump path for athletes who want a stronger next attempt—not a shortcut or a promised result.</p>
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a><a href="about.html">About</a><a href="resume.html">Résumé</a>
-        <a href="app.html#tracker">Progress tracker</a><a href="#skills">Skill ladders</a>
+        <a href="app.html#tracker">Progress tracker</a><a href="#explorer">Skill explorer</a><a href="#skills">Skill ladders</a>
       </nav>
     </div>
   </header>
@@ -98,8 +98,32 @@
       <div class="callout"><strong>Make progress observable:</strong> log the exact variation, clean hold time or reps, and how the set looked. Increase one difficulty at a time; do not turn every practice into a max test. Open the <a href="app.html#tracker">progress tracker</a> to save milestones and records.</div>
     </section>
 
+    <section class="skill-explorer section-block" id="explorer">
+      <p class="kicker">02 / INTERACTIVE SKILL MAP</p>
+      <h2>Explore a skill path, one position at a time.</h2>
+      <p class="section-intro">Filter the 12 skill ladders by movement pattern and equipment. Select a skill, then tap a stage to see what you are building and the standard to meet before you progress.</p>
+      <div class="explorer-controls">
+        <label>Movement pattern<select id="explorerFamily"><option value="all">All patterns</option><option value="pull">Pull</option><option value="push">Push</option><option value="balance">Balance</option><option value="core">Core</option></select></label>
+        <label>Equipment<select id="explorerGear"><option value="all">Any equipment</option><option value="floor">Floor / parallettes</option><option value="bar">Bar / rings</option><option value="wall">Wall / padding</option><option value="post">Secure post</option></select></label>
+        <label>Focus a stage<select id="explorerStage"><option value="all">Show all stages</option><option value="0">Stage 1 · Base</option><option value="1">Stage 2 · Build</option><option value="2">Stage 3 · Control</option><option value="3">Stage 4 · Extend</option><option value="4">Stage 5 · Goal</option></select></label>
+      </div>
+      <div class="explorer-layout">
+        <aside class="explorer-list-panel"><h3>Choose a skill</h3><div id="skillChoices" class="skill-choices"></div></aside>
+        <div class="explorer-detail" aria-live="polite">
+          <div class="explorer-title-row"><div><span id="skillFamilyTag" class="tag">PULL</span><h3 id="explorerSkillName">Front lever</h3></div><span id="skillGearTag" class="gear-tag">Bar / rings</span></div>
+          <p class="small text-secondary">Select any stage to inspect its focus. These are practical progressions, not a timed ranking.</p>
+          <div id="skillPath" class="skill-path"></div>
+          <div class="stage-detail"><p id="stageNumber" class="eyebrow">STAGE 1 OF 5 · BASE</p><h4 id="stageName">Active hang and scapular control</h4><p id="stageGate" class="mb-0"></p></div>
+          <p id="skillGate" class="explorer-gate"></p>
+          <a class="button" href="app.html#builder">Open the session builder</a>
+        </div>
+      </div>
+      <p id="explorerEmpty" class="callout" hidden>No skills match those filters. Try another equipment or movement option.</p>
+      <p class="caption">The stage numbers show the order of these example progressions; they are not difficulty scores, promises, or universal prerequisites.</p>
+    </section>
+
     <section class="section-block training-playbook" id="programming">
-      <p class="kicker">02 / SKILL-SPECIFIC PROGRAMMING</p>
+      <p class="kicker">03 / SKILL-SPECIFIC PROGRAMMING</p>
       <h2>Use a real training week, not a random exercise list.</h2>
       <p class="section-intro">Start with one primary push skill and one primary pull skill for a 6–8 week block. Put skill attempts first, rest fully between hard sets, then build strength in the same pattern. These are practical starter templates—not a tested optimal program. Adjust around soreness, sports, sleep, and total workload.</p>
       <div class="microcycle">
@@ -119,7 +143,7 @@
     </section>
 
     <section class="jump" id="jump">
-      <p class="kicker">03 / VERTICAL JUMP · PLYOMETRIC DEVELOPMENT</p>
+      <p class="kicker">04 / VERTICAL JUMP · PLYOMETRIC DEVELOPMENT</p>
       <h2>A 40-inch pursuit with a real progression.</h2>
       <p class="section-intro">This track is for trained athletes who already back squat at least 2× bodyweight. That strength marker is an entry filter, not proof that high-impact jumps or depth jumps are safe for everyone. The target is ambitious and never guaranteed.</p>
       <div class="grid">
@@ -142,7 +166,7 @@
     </section>
 
     <section class="section-block">
-      <p class="kicker">03 / LEARN FROM EXPERIENCED ATHLETES</p>
+      <p class="kicker">05 / LEARN FROM EXPERIENCED ATHLETES</p>
       <h2>Study the details, then own the practice.</h2>
       <p>Use videos to understand body positions and exercise setup. Heria’s front-lever article says to build a foundation, master each progression, and let ability determine the timeline. His one-arm-pull-up guide specifically cautions against rushing because of joint stress. Hunter Stein’s channel is a visual resource for advanced planche, front-lever, handstand-push-up, muscle-up, and human-flag skills.</p>
       <div class="resource-links">
@@ -158,14 +182,14 @@
     </section>
 
     <section class="section-block">
-      <p class="kicker">04 / TRAINING DATA</p>
-      <h2>Explore a live workout dashboard.</h2>
-      <p>The embedded Tableau Public dashboard is interactive. Use the <a href="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" target="_blank" rel="noopener">direct dashboard link</a> if the embed does not load in your browser.</p>
-      <iframe class="tableau" src="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" title="Interactive Tableau Public workout tracker" loading="lazy"></iframe>
+      <p class="kicker">06 / WORKOUT PATTERN EXAMPLE</p>
+      <h2>Explore a sample workout dashboard.</h2>
+      <p>This separate Tableau Public dashboard uses example workout data to show patterns such as workout type and duration. It does not read your progress tracker. Try selecting a mark or filter, or open the <a href="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" target="_blank" rel="noopener">dashboard on Tableau Public</a> if the embed does not load.</p>
+      <iframe class="tableau" src="https://public.tableau.com/views/WorkoutTrackerVisualizeYourFitnessDatainTableau/Dashboard1?:showVizHome=no" title="Interactive Tableau Public sample workout-pattern dashboard" loading="lazy"></iframe>
     </section>
 
     <section class="section-block sources" id="sources">
-      <p class="kicker">05 / SOURCE NOTES</p>
+      <p class="kicker">07 / SOURCE NOTES</p>
       <h2>Where the training guidance comes from</h2>
       <p>The plans combine three kinds of input: athlete demonstrations for exercise variations, general motor-learning and strength principles for practice structure, and peer-reviewed or professional sources for jump programming. Athlete tutorials and practitioner articles are useful examples, not controlled evidence that one exact set/rep scheme is best. Calisthenics-specific trials for elite skills remain limited; the doses here are conservative starting templates to adjust to recovery, training age, and coaching feedback. No study establishes a guaranteed path to a 40-inch jump.</p>
       <ul>
@@ -191,5 +215,79 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="index.html">Professional portfolio</a> · <a href="app.html">Training app and progress tracker</a> · General education only; consult a qualified professional for individualized training advice.</div></footer>
+  <script>
+    (() => {
+      const paths = [
+        {name:'Front lever',family:'pull',gear:'bar',gearLabel:'Bar / rings',stages:['Active hang and scapular control','Tuck front-lever holds','Advanced tuck or one-leg hold','Straddle front lever','Full front lever'],focus:'Keep elbows locked, shoulders active, and hips level.',gate:'Advance when every hold keeps the same body line across two sessions; change one lever step at a time.'},
+        {name:'One-arm pull-up',family:'pull',gear:'bar',gearLabel:'Bar + band option',stages:['Strict pull-ups and scapular control','Archer pulls or weighted strict pulls','Band-assisted one-arm reps','Controlled partial range','Full-range one-arm pull-up'],focus:'Use equal range and assistance on both sides; keep repetitions smooth.',gate:'Reduce assistance only after clean, pain-free reps in two sessions. Avoid repeated maximal negatives.'},
+        {name:'Strict bar muscle-up',family:'pull',gear:'bar',gearLabel:'High bar',stages:['Strict pull-ups and bar support / dips','High chest-to-bar pulls','Low-bar or band-assisted transitions','Assisted full singles','Strict muscle-up with a quiet transition'],focus:'Build pull height, transition timing, and a secure support before repeated full attempts.',gate:'Reduce assistance only when the transition stays smooth without adding a larger kip.'},
+        {name:'Back lever',family:'pull',gear:'bar',gearLabel:'Bar / rings',stages:['Shoulder prep and safe skin-the-cat control','Tuck back-lever hold','Advanced tuck or one-leg hold','Straddle back lever','Full back lever'],focus:'Use a controlled entry and exit; keep shoulder range comfortable.',gate:'Extend the lever only while shoulder comfort, locked elbows, and control remain consistent.'},
+        {name:'Planche',family:'push',gear:'floor',gearLabel:'Floor / parallettes',stages:['Wrist prep, protraction, and measured lean','Frog stand or tuck planche','Advanced tuck planche','Straddle planche','Full planche'],focus:'Keep elbows straight, shoulder blades protracted, and the lean measurable.',gate:'After all holds stay clean twice, add a small lean OR a longer body shape—not both at once.'},
+        {name:'90-degree push-up',family:'push',gear:'wall',gearLabel:'Wall, padding, spotter',stages:['Handstand line and pike-press base','Wall handstand push-ups and planche leans','Feet-assisted negative to a padded target','Controlled partial-range press','Full-range 90-degree push-up'],focus:'Practice in a clear padded space and use a safe exit; get a spotter for unfamiliar inversions.',gate:'Increase range while keeping assistance. Remove assistance only after controlled negatives and exits repeat.'},
+        {name:'Handstand push-up',family:'push',gear:'wall',gearLabel:'Wall / padding',stages:['Chest-to-wall line and controlled exit','Elevated pike push-ups','Partial-range wall handstand push-ups','Full-range wall handstand push-up','Freestanding reps or controlled deficit'],focus:'Keep a consistent head path and body line; prioritize a controlled exit.',gate:'Increase range before adding a deficit. Progress only while every rep stays controlled.'},
+        {name:'One-arm push-up',family:'push',gear:'floor',gearLabel:'Floor / elevated support',stages:['Strict push-ups and rigid body line','Archer or uneven push-ups','Elevated one-arm push-up','Lower support or controlled floor partial','Full-range floor one-arm push-up'],focus:'Keep hips and shoulders square and match the range on both sides.',gate:'Lower hand support only after clean, even reps at the current height.'},
+        {name:'One-arm handstand',family:'balance',gear:'wall',gearLabel:'Wall / padding / spotter',stages:['Wall-facing handstand line','Freestanding hold with safe exit','Wall-supported weight shifts','Fingertip-assisted one-arm balance','Brief one-arm handstand hold'],focus:'Treat this as fresh balance practice. Use a clear padded area and safe exits.',gate:'Increase the controlled weight shift before attempting longer unsupported holds; use a qualified spotter for advanced work.'},
+        {name:'Human flag',family:'balance',gear:'post',gearLabel:'Secure post / pole',stages:['Side-plank strength and vertical support','Tuck flag with a secure grip','One-leg flag','Straddle flag','Full human flag'],focus:'Use a stable structure and coordinate the top-arm push with the bottom-arm pull.',gate:'Extend one leg at a time while the shoulders stay controlled; stop for shoulder or wrist pain.'},
+        {name:'L-sit to V-sit',family:'core',gear:'floor',gearLabel:'Floor / parallettes',stages:['Active support hold','Tuck support lifts','One-leg then full L-sit','Seated compression lifts','V-sit hold'],focus:'Keep shoulders depressed and build active compression without swinging.',gate:'Raise the legs in small steps only while support and compression stay clean.'},
+        {name:'Elbow lever',family:'core',gear:'floor',gearLabel:'Padded floor',stages:['Wrist prep and stable plank support','Tripod balance or knee-supported lever','Tuck elbow lever','One-leg lever','Full elbow lever'],focus:'Practice on padding and keep the entry and exit simple.',gate:'Extend one leg at a time only when the balance point and safe exit are repeatable.'}
+      ];
+      const family = document.querySelector('#explorerFamily');
+      const gear = document.querySelector('#explorerGear');
+      const stage = document.querySelector('#explorerStage');
+      const choices = document.querySelector('#skillChoices');
+      const path = document.querySelector('#skillPath');
+      const layout = document.querySelector('.explorer-layout');
+      const empty = document.querySelector('#explorerEmpty');
+      let selected = paths[0];
+      let activeStage = 0;
+
+      function filteredPaths() {
+        return paths.filter((item) => (family.value === 'all' || item.family === family.value) && (gear.value === 'all' || item.gear === gear.value));
+      }
+      function render() {
+        const available = filteredPaths();
+        if (!available.includes(selected)) selected = available[0];
+        choices.replaceChildren();
+        available.forEach((item) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'skill-choice';
+          button.setAttribute('aria-pressed', String(item === selected));
+          const name = document.createElement('strong'); name.textContent = item.name;
+          const meta = document.createElement('span'); meta.textContent = `${item.family.toUpperCase()} · ${item.gearLabel}`;
+          button.append(name, meta);
+          button.addEventListener('click', () => { selected = item; activeStage = stage.value === 'all' ? 0 : Number(stage.value); render(); });
+          choices.append(button);
+        });
+        layout.hidden = available.length === 0;
+        empty.hidden = available.length !== 0;
+        if (!selected) return;
+        document.querySelector('#explorerSkillName').textContent = selected.name;
+        document.querySelector('#skillFamilyTag').textContent = `${selected.family.toUpperCase()} SKILL`;
+        document.querySelector('#skillGearTag').textContent = selected.gearLabel;
+        document.querySelector('#skillGate').textContent = `Progression standard: ${selected.gate}`;
+        path.replaceChildren();
+        selected.stages.forEach((label, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'path-step';
+          button.setAttribute('aria-pressed', String(index === activeStage));
+          button.setAttribute('aria-label', `Stage ${index + 1}: ${label}`);
+          const number = document.createElement('span'); number.className = 'path-number'; number.textContent = String(index + 1);
+          const name = document.createElement('span'); name.className = 'path-name'; name.textContent = label;
+          button.append(number, name);
+          button.addEventListener('click', () => { activeStage = index; stage.value = String(index); render(); });
+          path.append(button);
+        });
+        document.querySelector('#stageNumber').textContent = `STAGE ${activeStage + 1} OF 5 · ${['BASE','BUILD','CONTROL','EXTEND','GOAL'][activeStage]}`;
+        document.querySelector('#stageName').textContent = selected.stages[activeStage];
+        document.querySelector('#stageGate').textContent = selected.focus;
+      }
+      family.addEventListener('change', render);
+      gear.addEventListener('change', render);
+      stage.addEventListener('change', () => { activeStage = stage.value === 'all' ? 0 : Number(stage.value); render(); });
+      render();
+    })();
+  </script>
 </body>
 </html>
