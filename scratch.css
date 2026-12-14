@@ -9,7 +9,7 @@
 .data-label{display:block;color:#d8f5a6;font:800 .7rem/1.4 system-ui,sans-serif;letter-spacing:.12em}
 .data-note p{font:500 .9rem/1.55 system-ui,sans-serif;margin:.55rem 0 .85rem;color:#ecf3e9}
 .data-link{display:inline-block;margin:.2rem .65rem .2rem 0;color:#e1f8b5!important;font:750 .84rem/1.45 system-ui,sans-serif}
-.tableau-card{overflow:hidden;background:#fff;border:1px solid #d8e4d5;border-radius:1rem;box-shadow:0 12px 34px #12351a12;padding:.75rem}
+.tableau-card{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 2rem),1580px);overflow:hidden;background:#fff;border:1px solid #d8e4d5;border-radius:1rem;box-shadow:0 12px 34px #12351a12;padding:.75rem}
 .tableau-card-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem .6rem .8rem;color:#19352b;font:750 .86rem/1.4 system-ui,sans-serif}
 .live-indicator{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .6rem;border-radius:2rem;background:#edf4ec;color:#365c43;font-size:.72rem}
 .live-indicator i{width:.48rem;height:.48rem;border-radius:50%;background:#5b9651;box-shadow:0 0 0 3px #5b965125}
