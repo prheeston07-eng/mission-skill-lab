@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session Builder | Mission Skill Lab</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><nav class="navbar navbar-expand-lg navbar-dark bg-ink"><div class="container"><a class="navbar-brand fw-bold" href="index.html">MSL<span class="text-lime">.</span></a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button><div id="nav" class="collapse navbar-collapse"><div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="resume.html">Résumé</a><a class="nav-link" href="scratch.html">Skill field guide</a><a class="nav-link active" href="app.html">Build a session</a></div></div></div></nav><header class="content-hero"><div class="container"><p class="eyebrow">INTERACTIVE TRAINING TOOL</p><h1>Build a focused session.</h1><p class="lead">Choose the track that fits your goal and current capacity. The output is a sample template to adapt—not a personalized prescription.</p></div></header><main class="container py-5"><div class="row g-4"><section class="col-lg-5"><div class="panel"><form id="builder"><label class="form-label" for="track">Training focus</label><select class="form-select mb-3" id="track"><option value="skill">Calisthenics skill</option><option value="jump">Vertical jump</option></select><div id="skillFields"><label class="form-label" for="skill">Target skill</label><select class="form-select mb-3" id="skill"><option value="front lever">Front lever</option><option value="planche">Full planche</option><option value="90-degree push-up">90-degree push-up</option></select><label class="form-label" for="level">Current progression</label><select class="form-select mb-3" id="level"><option value="beginner">Foundations / early progression</option><option value="intermediate">Tuck or partial-range progression</option><option value="advanced">Advanced tuck / straddle / full-range negatives</option></select><label class="form-label" for="hold">Best clean hold or reps (optional)</label><input class="form-control mb-3" id="hold" placeholder="e.g., 8-second tuck hold"></div><div id="jumpFields" hidden><div class="callout mb-3"><strong>Entry criteria:</strong> this track is intended for experienced athletes who already back squat at least 2× bodyweight.</div><label class="form-label" for="squat">Current back squat (× bodyweight)</label><input type="number" min="0" step="0.05" class="form-control mb-3" id="squat" value="2"><label class="form-label" for="vertical">Current vertical jump (inches, optional)</label><input type="number" min="0" max="60" step="0.5" class="form-control mb-3" id="vertical" placeholder="Record a consistent test"><label class="form-label" for="jumpLevel">Plyometric experience</label><select class="form-select mb-3" id="jumpLevel"><option value="new">New to structured plyometrics</option><option value="trained">Experienced with jumping and landing</option></select></div><label class="form-label" for="time">Available session time</label><select class="form-select mb-3" id="time"><option value="20">About 20 minutes</option><option value="35" selected>About 35 minutes</option><option value="50">About 50 minutes</option></select><label class="form-label" for="equipment">Equipment access</label><select class="form-select mb-4" id="equipment"><option value="minimal">Minimal / no equipment</option><option value="bar">Pull-up bar or rings</option><option value="full">Bar, rings, and weights</option></select><button class="btn btn-lime w-100" type="submit">Generate my session</button></form></div></section><section class="col-lg-7"><div class="result-card" id="result" aria-live="polite"><p class="eyebrow">YOUR SESSION</p><h2>Start with a goal.</h2><p>Choose a focus and level, then generate a sample session.</p><p class="mb-0 text-secondary">Quality first. Stop if technique degrades or you feel pain.</p></div><div class="panel mt-4"><h3>How to use this tool</h3><p>Train hard skills while fresh. Keep maximal jumps low-volume and fully recovered. Record a baseline and repeat conditions when you retest. A 40-inch vertical is a goal, not a promised outcome.</p><p class="mb-0"><strong>Safety:</strong> this educational demo cannot assess technique, injuries, or readiness. For persistent pain or individualized programming, consult an appropriately qualified professional.</p></div></section></div><section id="jump" class="mt-5"><div class="callout"><strong>Advanced jump track:</strong> the jump session builder will only generate a plyometric plan when the entered squat is at least 2× bodyweight. If you are below that threshold, build strength and landing skill first with qualified coaching.</div></section></main><footer class="footer"><div class="container d-flex justify-content-between"><span>MISSION SKILL LAB © 2026</span><a href="scratch.html">Field guide</a></div></footer><script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a focused calisthenics or vertical-jump session and save your training progress in a private local tracker.">
+  <title>Training Tools | Extreme Athlete Laboratory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-ink"><div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">EAL<span class="text-lime">.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div id="nav" class="collapse navbar-collapse"><div class="navbar-nav ms-auto"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="resume.html">Résumé</a><a class="nav-link" href="scratch.html">Skill field guide</a><a class="nav-link active" href="app.html">Training tools</a></div></div>
+  </div></nav>
+  <header class="content-hero"><div class="container"><p class="eyebrow">EXTREME ATHLETE LABORATORY · TRAINING TOOLS</p><h1>Train with intent. Track what changes.</h1><p class="lead">Build a sample skill or jump session, check off progression milestones, and log clean holds, reps, and jump tests.</p></div></header>
+  <main class="container py-5">
+    <section id="builder" class="row g-4 anchor-section">
+      <div class="col-lg-5"><div class="panel">
+        <p class="eyebrow">SESSION BUILDER</p>
+        <form id="builder">
+          <label class="form-label" for="track">Training focus</label>
+          <select class="form-select mb-3" id="track"><option value="skill">Calisthenics skill</option><option value="jump">Vertical jump</option></select>
+          <div id="skillFields">
+            <label class="form-label" for="skill">Target skill</label>
+            <select class="form-select mb-3" id="skill">
+              <option value="front lever">Front lever</option><option value="one-arm pull-up">One-arm pull-up</option><option value="bar muscle-up">Strict bar muscle-up</option><option value="back lever">Back lever</option><option value="planche">Planche</option><option value="90-degree push-up">90-degree push-up</option><option value="handstand push-up">Handstand push-up</option><option value="one-arm push-up">One-arm push-up</option><option value="one-arm handstand">One-arm handstand</option><option value="human flag">Human flag</option><option value="L-sit to V-sit">L-sit to V-sit</option><option value="elbow lever">Elbow lever</option>
+            </select>
+            <label class="form-label" for="level">Current training stage</label>
+            <select class="form-select mb-3" id="level"><option value="foundation">Foundation / early progression</option><option value="building">Building consistent progressions</option><option value="advanced">Advanced tuck / straddle / partial skill</option></select>
+            <label class="form-label" for="hold">Best clean hold or reps (optional)</label><input class="form-control mb-3" id="hold" placeholder="For example, 8-second tuck hold">
+          </div>
+          <div id="jumpFields" hidden>
+            <div class="callout mb-3"><strong>Entry check:</strong> this advanced track is intended for experienced athletes who already back squat at least 2× bodyweight. A strength score alone does not confirm jump readiness.</div>
+            <label class="form-label" for="squat">Current back squat (× bodyweight)</label><input type="number" min="0" step="0.05" class="form-control mb-3" id="squat" value="2">
+            <label class="form-label" for="vertical">Current best vertical (inches, optional)</label><input type="number" min="0" max="60" step="0.5" class="form-control mb-3" id="vertical" placeholder="Use a consistent test method">
+            <label class="form-label" for="jumpLevel">Jump-training experience</label><select class="form-select mb-3" id="jumpLevel"><option value="base">New to structured plyometrics</option><option value="trained">Experienced with jumping and landing</option></select>
+          </div>
+          <label class="form-label" for="time">Available session time</label><select class="form-select mb-3" id="time"><option value="20">About 20 minutes</option><option value="35" selected>About 35 minutes</option><option value="50">About 50 minutes</option></select>
+          <label class="form-label" for="equipment">Equipment access</label><select class="form-select mb-4" id="equipment"><option value="minimal">Minimal / no equipment</option><option value="bar">Pull-up bar or rings</option><option value="full">Bar, rings, and weights</option></select>
+          <button class="btn btn-lime w-100" type="submit">Generate a sample session</button>
+        </form>
+      </div></div>
+      <div class="col-lg-7"><div class="result-card" id="result" aria-live="polite"><p class="eyebrow">YOUR SESSION</p><h2>Start with one goal.</h2><p>Choose a focus and current stage to generate a sample session.</p><p class="mb-0 text-secondary">Practice skill work while fresh. Quality and safe exits come first.</p></div>
+        <div class="panel mt-4"><h3>How to use the builder</h3><p>Choose one main skill at a time and pair it with complementary strength. The sample changes based on the selected skill, training stage, equipment, and time. Progression timelines vary.</p><p class="mb-0"><strong>For jumps:</strong> use a consistent warm-up and measurement method. The 40-inch goal is an aspiration, not a guaranteed result. This demo cannot assess readiness, technique, injuries, or recovery.</p></div>
+      </div>
+    </section>
+
+    <section id="jump" class="mt-4"><div class="callout"><strong>Jump quality rule:</strong> the builder will only generate its plyometric sample at a squat entry of 2× bodyweight or higher. It starts with controlled landings and low-volume jumps; reduce impact or seek qualified coaching if technique or recovery is not solid.</div></section>
+
+    <section id="tracker" class="tracker-section mt-5 anchor-section">
+      <div class="tracker-heading"><div><p class="eyebrow">YOUR TRAINING LOG</p><h2>Progress tracker</h2><p>Mark skill milestones, save your best clean result, and review your training history.</p></div><span class="local-badge">Saved in this browser</span></div>
+      <div class="callout mb-4">Your entries are stored in this browser on this device using local storage. They do not sync between devices. Export a CSV backup before clearing browser data.</div>
+      <div class="row g-4">
+        <div class="col-lg-5"><div class="panel tracker-panel">
+          <label class="form-label" for="trackerTarget">Choose a skill or jump goal</label>
+          <select class="form-select mb-3" id="trackerTarget">
+            <option value="front lever">Front lever</option><option value="one-arm pull-up">One-arm pull-up</option><option value="bar muscle-up">Strict bar muscle-up</option><option value="back lever">Back lever</option><option value="planche">Planche</option><option value="90-degree push-up">90-degree push-up</option><option value="handstand push-up">Handstand push-up</option><option value="one-arm push-up">One-arm push-up</option><option value="one-arm handstand">One-arm handstand</option><option value="human flag">Human flag</option><option value="L-sit to V-sit">L-sit to V-sit</option><option value="elbow lever">Elbow lever</option><option value="40-inch vertical">40-inch vertical jump</option>
+          </select>
+          <div id="milestoneWrap"><h3 class="h5">Milestones</h3><p class="small text-secondary">Check off the hardest standard you can repeat with control.</p><div id="milestoneList" class="milestone-list"></div><div class="tracker-progress-label"><span>Milestones complete</span><strong id="milestoneCount">0 / 0</strong></div><div class="progress" role="progressbar" aria-label="Selected goal milestone completion"><div id="milestoneBar" class="progress-bar" style="width:0%"></div></div></div>
+        </div></div>
+        <div class="col-lg-7"><div class="panel tracker-panel">
+          <h3 class="h5">Log a session or test</h3>
+          <form id="logForm" class="row g-3">
+            <div class="col-sm-5"><label class="form-label" for="logDate">Date</label><input type="date" class="form-control" id="logDate" required></div>
+            <div class="col-sm-7"><label class="form-label" for="logResult">Clean result</label><input class="form-control" id="logResult" maxlength="90" required placeholder="e.g. 8-second tuck hold or 33-inch jump"></div>
+            <div class="col-12"><label class="form-label" for="logNotes">Variation or notes</label><textarea class="form-control" id="logNotes" rows="2" maxlength="240" placeholder="Sets, technique cue, surface, approach, or recovery notes"></textarea></div>
+            <div class="col-12"><button class="btn btn-lime" type="submit">Save entry</button></div>
+          </form>
+          <div class="best-result mt-4" id="bestResult"><p class="eyebrow">LATEST RESULT</p><p class="mb-0">No result logged yet for this goal.</p></div>
+        </div></div>
+      </div>
+      <p id="trackerStatus" class="small text-secondary mt-3" aria-live="polite">Tracker ready. Your data stays in this browser.</p>
+      <div class="panel mt-4 tracker-panel"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><div><h3 class="h5 mb-1">Recent entries</h3><p class="small text-secondary mb-0">Most recent sessions appear first.</p></div><div><button class="btn btn-outline-secondary btn-sm me-2" id="exportLog" type="button">Export CSV</button><button class="btn btn-outline-danger btn-sm" id="clearLog" type="button">Clear tracker</button></div></div><div id="logList" class="log-list mt-3" aria-live="polite"></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>EXTREME ATHLETE LABORATORY © 2026</span><a href="scratch.html">Field guide and source notes</a></div></footer>
+  <script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
